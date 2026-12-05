@@ -1,0 +1,17 @@
+name: supabase-keepalive
+
+on:
+  schedule:
+    - cron: '0 3 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST and Auth
+        run: |
+          set -e
+          curl -sf -H 'apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjcmV2bmZla2JtemtxdXZ5bHV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjIyNjIsImV4cCI6MjExMjAzODI2Mn0.KzNXWu-ICqp5a9TgZArC_RMql1DIxumuqMpkAnKbdbs' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjcmV2bmZla2JtemtxdXZ5bHV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjIyNjIsImV4cCI6MjExMjAzODI2Mn0.KzNXWu-ICqp5a9TgZArC_RMql1DIxumuqMpkAnKbdbs' 'https://fcrevnfekbmzkquvyluv.supabase.co/rest/v1/app_releases?select=platform&limit=1' > /dev/null
+          curl -sf 'https://fcrevnfekbmzkquvyluv.supabase.co/auth/v1/health' > /dev/null
+          echo 'keepalive ok'
